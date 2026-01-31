@@ -51,4 +51,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const revealElements = document.querySelectorAll('.reveal-on-scroll');
     revealElements.forEach(el => observer.observe(el));
+
+    // Accordion Functionality (FAQ)
+    const accordionHeaders = document.querySelectorAll('.accordion-header');
+    
+    accordionHeaders.forEach(header => {
+        header.addEventListener('click', () => {
+            const isExpanded = header.getAttribute('aria-expanded') === 'true';
+            
+            // Optional: Close others
+            // accordionHeaders.forEach(h => h.setAttribute('aria-expanded', 'false'));
+
+            header.setAttribute('aria-expanded', !isExpanded);
+        });
+    });
 });
